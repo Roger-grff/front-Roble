@@ -125,7 +125,7 @@ function ModalPayment({ treatment }) {
 
                 {/* Encabezado */}
                 <div className="bg-amber-700 px-6 py-4 rounded-t-xl flex items-center justify-between">
-                    <p className="text-white font-bold text-xl">Pagar tratamiento</p>
+                    <p className="text-white font-bold text-xl">Pagar trabajo</p>
                     <button
                         type="button"
                         onClick={cerrar}

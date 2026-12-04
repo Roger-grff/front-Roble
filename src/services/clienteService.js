@@ -7,8 +7,16 @@ const auth = () => ({ headers: { Authorization: `Bearer ${storeAuth.getState().t
 export const mensajeError = (e, porDefecto) =>
   e.response?.data?.msg || e.response?.data?.message || porDefecto
 
-// Login unificado: primero carpintero; si no existe (404) prueba con la ruta del cliente
+
 export const loginUnificado = async ({ email, password }) => {
+  try {
+    const { data } = await axios.post(`${API}/api/admin/login`, { email, password })
+    return data // { token, rol: "administrador", _id, nombre, email }
+  } catch {
+    // Si las credenciales no son de un administrador (401) o la ruta no aplica,
+    // se continúa probando con carpintero/cliente sin interrumpir el flujo.
+  }
+
   try {
     const { data } = await axios.post(`${API}/api/carpintero/login`, { email, password })
     return data

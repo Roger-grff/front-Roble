@@ -7,7 +7,6 @@ const auth = () => ({ headers: { Authorization: `Bearer ${storeAuth.getState().t
 export const mensajeError = (e, porDefecto) =>
   e.response?.data?.msg || e.response?.data?.message || porDefecto
 
-
 export const loginUnificado = async ({ email, password }) => {
   try {
     const { data } = await axios.post(`${API}/api/admin/login`, { email, password })
